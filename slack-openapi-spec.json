@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Slack Web API & Events API (Strict SDK Generation)",
-    "version": "2026-11-30",
+    "version": "2026-12-07",
     "description": "Generated 100% offline directly from the TypeScript AST of the official Node SDK. See the generator repo for details: https://github.com/connectstrata/slack-openapi-generator"
   },
   "externalDocs": {
@@ -7682,6 +7682,80 @@
         }
       }
     },
+    "/api/entity.acknowledgeCommentAction": {
+      "post": {
+        "operationId": "entity.acknowledgeCommentAction",
+        "tags": [
+          "entity"
+        ],
+        "summary": "Acknowledge a comment post, edit, or delete on a Work Object.",
+        "description": "Acknowledge a comment post, edit, or delete on a Work Object.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EntityAcknowledgeCommentActionArguments"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/EntityAcknowledgeCommentActionArguments"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response. Returns a strongly-typed `EntityAcknowledgeCommentActionResponse` object. Note: Slack API errors also return HTTP 200 with `ok: false` and an `error` field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityAcknowledgeCommentActionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entity.presentComments": {
+      "post": {
+        "operationId": "entity.presentComments",
+        "tags": [
+          "entity"
+        ],
+        "summary": "Provide comments for work objects.",
+        "description": "Provide comments for work objects.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EntityPresentCommentsArguments"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/EntityPresentCommentsArguments"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response. Returns a strongly-typed `EntityPresentCommentsResponse` object. Note: Slack API errors also return HTTP 200 with `ok: false` and an `error` field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityPresentCommentsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/entity.presentDetails": {
       "post": {
         "operationId": "entity.presentDetails",
@@ -8470,6 +8544,43 @@
         }
       }
     },
+    "/api/oauth.v2.user.access": {
+      "post": {
+        "operationId": "oauth.v2.user.access",
+        "tags": [
+          "oauth"
+        ],
+        "summary": "Exchanges a temporary OAuth verifier code for a user access token.",
+        "description": "Exchanges a temporary OAuth verifier code for a user access token.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OAuthV2UserAccessArguments"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/OAuthV2UserAccessArguments"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response. Returns a strongly-typed `OauthV2UserAccessResponse` object. Note: Slack API errors also return HTTP 200 with `ok: false` and an `error` field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OauthV2UserAccessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/openid.connect.token": {
       "post": {
         "operationId": "openid.connect.token",
@@ -9129,6 +9240,339 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SearchMessagesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/slackbot.skillSets.create": {
+      "post": {
+        "operationId": "slackbot.skillSets.create",
+        "tags": [
+          "slackbot"
+        ],
+        "summary": "Creates an empty, private Slackbot skill set and attempts to add it to the caller's library.",
+        "description": "Creates an empty, private Slackbot skill set and attempts to add it to the caller's library.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsCreateArguments"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsCreateArguments"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response. Returns a strongly-typed `SlackbotSkillSetsCreateResponse` object. Note: Slack API errors also return HTTP 200 with `ok: false` and an `error` field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlackbotSkillSetsCreateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/slackbot.skillSets.delete": {
+      "post": {
+        "operationId": "slackbot.skillSets.delete",
+        "tags": [
+          "slackbot"
+        ],
+        "summary": "Deletes a Slackbot skill set. The skills in it, and their library entries, are kept.",
+        "description": "Deletes a Slackbot skill set. The skills in it, and their library entries, are kept.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsDeleteArguments"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsDeleteArguments"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response. Returns a strongly-typed `SlackbotSkillSetsDeleteResponse` object. Note: Slack API errors also return HTTP 200 with `ok: false` and an `error` field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlackbotSkillSetsDeleteResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/slackbot.skillSets.info": {
+      "post": {
+        "operationId": "slackbot.skillSets.info",
+        "tags": [
+          "slackbot"
+        ],
+        "summary": "Returns one Slackbot skill set and the skills in it, in display order.",
+        "description": "Returns one Slackbot skill set and the skills in it, in display order.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsInfoArguments"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsInfoArguments"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response. Returns a strongly-typed `SlackbotSkillSetsInfoResponse` object. Note: Slack API errors also return HTTP 200 with `ok: false` and an `error` field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlackbotSkillSetsInfoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/slackbot.skillSets.items.add": {
+      "post": {
+        "operationId": "slackbot.skillSets.items.add",
+        "tags": [
+          "slackbot"
+        ],
+        "summary": "Adds skills to a Slackbot skill set.",
+        "description": "Adds skills to a Slackbot skill set.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsItemsAddArguments"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsItemsAddArguments"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response. Returns a strongly-typed `SlackbotSkillSetsItemsAddResponse` object. Note: Slack API errors also return HTTP 200 with `ok: false` and an `error` field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlackbotSkillSetsItemsAddResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/slackbot.skillSets.items.remove": {
+      "post": {
+        "operationId": "slackbot.skillSets.items.remove",
+        "tags": [
+          "slackbot"
+        ],
+        "summary": "Removes skills from a Slackbot skill set.",
+        "description": "Removes skills from a Slackbot skill set.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsItemsRemoveArguments"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsItemsRemoveArguments"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response. Returns a strongly-typed `SlackbotSkillSetsItemsRemoveResponse` object. Note: Slack API errors also return HTTP 200 with `ok: false` and an `error` field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlackbotSkillSetsItemsRemoveResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/slackbot.skillSets.library.add": {
+      "post": {
+        "operationId": "slackbot.skillSets.library.add",
+        "tags": [
+          "slackbot"
+        ],
+        "summary": "Adds a Slackbot skill set to the caller's library.",
+        "description": "Adds a Slackbot skill set to the caller's library.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsLibraryAddArguments"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsLibraryAddArguments"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response. Returns a strongly-typed `SlackbotSkillSetsLibraryAddResponse` object. Note: Slack API errors also return HTTP 200 with `ok: false` and an `error` field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlackbotSkillSetsLibraryAddResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/slackbot.skillSets.library.remove": {
+      "post": {
+        "operationId": "slackbot.skillSets.library.remove",
+        "tags": [
+          "slackbot"
+        ],
+        "summary": "Removes a Slackbot skill set from the caller's library.",
+        "description": "Removes a Slackbot skill set from the caller's library.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsLibraryRemoveArguments"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsLibraryRemoveArguments"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response. Returns a strongly-typed `SlackbotSkillSetsLibraryRemoveResponse` object. Note: Slack API errors also return HTTP 200 with `ok: false` and an `error` field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlackbotSkillSetsLibraryRemoveResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/slackbot.skillSets.list": {
+      "post": {
+        "operationId": "slackbot.skillSets.list",
+        "tags": [
+          "slackbot"
+        ],
+        "summary": "Lists Slackbot skill sets from the caller's point of view. The skills in each set are not included.",
+        "description": "Lists Slackbot skill sets from the caller's point of view. The skills in each set are not included.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsListArguments"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsListArguments"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response. Returns a strongly-typed `SlackbotSkillSetsListResponse` object. Note: Slack API errors also return HTTP 200 with `ok: false` and an `error` field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlackbotSkillSetsListResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/slackbot.skillSets.update": {
+      "post": {
+        "operationId": "slackbot.skillSets.update",
+        "tags": [
+          "slackbot"
+        ],
+        "summary": "Changes a Slackbot skill set's display name or description.",
+        "description": "Changes a Slackbot skill set's display name or description.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsUpdateArguments"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/SlackbotSkillSetsUpdateArguments"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response. Returns a strongly-typed `SlackbotSkillSetsUpdateResponse` object. Note: Slack API errors also return HTTP 200 with `ok: false` and an `error` field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlackbotSkillSetsUpdateResponse"
                 }
               }
             }
@@ -23650,6 +24094,12 @@
           "library_count": {
             "type": "number"
           },
+          "mcp_servers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/McpServer"
+            }
+          },
           "usage_count": {
             "type": "number"
           },
@@ -23669,6 +24119,39 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "McpServer": {
+        "type": "object",
+        "properties": {
+          "app_id": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "is_available": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          },
+          "server_id": {
+            "type": "string"
+          },
+          "service_type": {
+            "type": "string"
           }
         }
       },
@@ -37763,6 +38246,9 @@
           "link": {
             "type": "string"
           },
+          "parent_id": {
+            "type": "string"
+          },
           "rank": {
             "type": "string"
           },
@@ -40392,9 +40878,6 @@
               },
               "provided": {
                 "type": "string"
-              },
-              "response_metadata": {
-                "$ref": "#/components/schemas/ResponseMetadata6"
               },
               "warning": {
                 "type": "string"
@@ -56214,7 +56697,25 @@
         }
       },
       "Properties3": {
-        "type": "object"
+        "type": "object",
+        "properties": {
+          "is_channel_setup_eligible": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          }
+        }
       },
       "ConversationsDeclineSharedInviteArguments": {
         "type": "object",
@@ -59428,6 +59929,22 @@
               }
             ]
           },
+          "is_channel_setup_eligible": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          },
           "is_dormant": {
             "anyOf": [
               {
@@ -60466,6 +60983,22 @@
         "properties": {
           "canvas": {
             "$ref": "#/components/schemas/Canvas"
+          },
+          "is_channel_setup_eligible": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ]
           },
           "meeting_notes": {
             "$ref": "#/components/schemas/MeetingNotes"
@@ -63898,7 +64431,7 @@
             ]
           },
           "shares": {
-            "$ref": "#/components/schemas/Knocks"
+            "$ref": "#/components/schemas/CodeChannel2"
           },
           "size": {
             "type": "number"
@@ -63928,6 +64461,9 @@
             "type": "string"
           }
         }
+      },
+      "CodeChannel2": {
+        "type": "object"
       },
       "PurpleListRecord3": {
         "type": "object",
@@ -64049,7 +64585,7 @@
         "type": "object",
         "properties": {
           "agent_session": {
-            "$ref": "#/components/schemas/AgentSession"
+            "$ref": "#/components/schemas/AgentSession4"
           },
           "app_id": {
             "type": "string"
@@ -64263,7 +64799,7 @@
             "type": "number"
           },
           "room": {
-            "$ref": "#/components/schemas/Room2"
+            "$ref": "#/components/schemas/Room4"
           },
           "root": {
             "$ref": "#/components/schemas/Root"
@@ -64381,6 +64917,55 @@
           "x_files": {
             "type": "array",
             "items": {}
+          }
+        }
+      },
+      "AgentSession4": {
+        "type": "object",
+        "properties": {
+          "agent_bot_user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "agent_statuses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentStatus2"
+            }
+          },
+          "date_status_processing_expire": {
+            "type": "number"
+          },
+          "encoded_agent_bot_user_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "encoded_initiator_user_id": {
+            "type": "string"
+          },
+          "origin_link": {
+            "$ref": "#/components/schemas/OriginLink"
+          },
+          "status": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentStatus2": {
+        "type": "object",
+        "properties": {
+          "agent_bot_user_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
           }
         }
       },
@@ -65029,7 +65614,7 @@
             ]
           },
           "shares": {
-            "$ref": "#/components/schemas/Knocks"
+            "$ref": "#/components/schemas/CodeChannel2"
           },
           "show_badge": {
             "anyOf": [
@@ -65302,6 +65887,231 @@
           }
         }
       },
+      "Room4": {
+        "type": "object",
+        "properties": {
+          "app_id": {
+            "type": "string"
+          },
+          "attached_file_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "background_id": {
+            "type": "string"
+          },
+          "call_family": {
+            "type": "string"
+          },
+          "canvas_background": {
+            "type": "string"
+          },
+          "canvas_thread_ts": {
+            "type": "string"
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "created_by": {
+            "type": "string"
+          },
+          "date_end": {
+            "type": "number"
+          },
+          "date_start": {
+            "type": "number"
+          },
+          "display_id": {
+            "type": "string"
+          },
+          "external_unique_id": {
+            "type": "string"
+          },
+          "has_ended": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          },
+          "huddle_link": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "is_dm_call": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          },
+          "is_prewarmed": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          },
+          "is_scheduled": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          },
+          "knocks": {
+            "$ref": "#/components/schemas/CodeChannel2"
+          },
+          "last_invite_status_by_user": {
+            "$ref": "#/components/schemas/CodeChannel2"
+          },
+          "media_backend_type": {
+            "type": "string"
+          },
+          "media_server": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "participant_history": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "participants_camera_off": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "participants_camera_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "participants_screenshare_off": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "participants_screenshare_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pending_invitees": {
+            "$ref": "#/components/schemas/CodeChannel2"
+          },
+          "recording": {
+            "$ref": "#/components/schemas/Recording"
+          },
+          "thread_root_ts": {
+            "type": "string"
+          },
+          "was_accepted": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          },
+          "was_missed": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          },
+          "was_rejected": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          }
+        }
+      },
       "Root": {
         "type": "object",
         "properties": {
@@ -65377,7 +66187,7 @@
             "type": "number"
           },
           "room": {
-            "$ref": "#/components/schemas/Room2"
+            "$ref": "#/components/schemas/Room4"
           },
           "subscribed": {
             "anyOf": [
@@ -65501,6 +66311,9 @@
       "Properties6": {
         "type": "object",
         "properties": {
+          "agent_session": {
+            "$ref": "#/components/schemas/AgentSession4"
+          },
           "at_channel_restricted": {
             "anyOf": [
               {
@@ -65541,6 +66354,9 @@
             "items": {
               "$ref": "#/components/schemas/ChannelWorkflow"
             }
+          },
+          "code_channel": {
+            "$ref": "#/components/schemas/CodeChannel2"
           },
           "has_slack_connect_invite_created": {
             "anyOf": [
@@ -65596,6 +66412,9 @@
           "posting_restricted_to": {
             "$ref": "#/components/schemas/RestrictedTo2"
           },
+          "record_channel": {
+            "$ref": "#/components/schemas/RecordChannel2"
+          },
           "tabs": {
             "type": "array",
             "items": {
@@ -65641,6 +66460,55 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "RecordChannel2": {
+        "type": "object",
+        "properties": {
+          "name_override": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          },
+          "name_sync": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          },
+          "record_id": {
+            "type": "string"
+          },
+          "record_label": {
+            "type": "string"
+          },
+          "record_label_plural": {
+            "type": "string"
+          },
+          "record_type": {
+            "type": "string"
           }
         }
       },
@@ -71423,6 +72291,373 @@
             "type": "string"
           }
         }
+      },
+      "EntityAcknowledgeCommentActionArguments": {
+        "type": "object",
+        "properties": {
+          "trigger_id": {
+            "type": "string",
+            "description": "A reference to the original user action that initiated the comment mutation."
+          },
+          "comment": {
+            "$ref": "#/components/schemas/EntityComment",
+            "description": "The full comment data. Required for edit and post actions. See the\n[comment schema](https://docs.slack.dev/messaging/work-objects-comments#entity-present-comments-method)\nfor the full list of properties."
+          },
+          "error": {
+            "type": "string",
+            "description": "Error message if the action failed in the app. When present, signals that the mutation could not be\ncompleted."
+          },
+          "token": {
+            "type": "string",
+            "description": "Overridable authentication token bearing required scopes."
+          }
+        },
+        "required": [
+          "trigger_id"
+        ]
+      },
+      "EntityComment": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "blocks": {
+                    "$ref": "#/components/schemas/RichTextBlock",
+                    "description": "A rich text block containing the comment content."
+                  }
+                },
+                "required": [
+                  "blocks"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "markdown"
+                    ],
+                    "description": "If set to `\"markdown\"`, the `comment.value` will be formatted as markdown."
+                  },
+                  "value": {
+                    "type": "string",
+                    "description": "Plain or markdown string containing the comment content. This will be used if `blocks` is not\npresent on the comment object."
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            ],
+            "description": "The comment content. Provide one of `comment.blocks` or `comment.value`."
+          },
+          "id": {
+            "type": "string",
+            "description": "A unique ID sourced from your app and associated with the comment. It will be used if editing a\ncomment."
+          },
+          "sender": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EntityUserIDField"
+              },
+              {
+                "$ref": "#/components/schemas/EntityUserField"
+              }
+            ],
+            "description": "Same User type used in a Work Object's fields."
+          },
+          "timestamp": {
+            "type": "number",
+            "description": "Epoch timestamp in seconds."
+          },
+          "can_delete": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ],
+            "description": "If present and `true`, renders the delete button on that comment. When `true`, `delete_action_id`\nshould also be present, otherwise the delete button will render but do nothing when clicked. Empty strings are not\nsupported."
+          },
+          "can_edit": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ],
+            "description": "If present and `true`, indicates that the comment is editable in the user's flexpane."
+          },
+          "can_reply": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ],
+            "description": "If present and `true`, allows users to reply to this comment in a thread."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor associated with this comment's position in the list."
+          },
+          "last_edit_ts": {
+            "type": "number",
+            "description": "Epoch timestamp in seconds of the last edit to this comment."
+          },
+          "latest_reply_ts": {
+            "type": "number",
+            "description": "Epoch timestamp in seconds of the most recent reply in the thread."
+          },
+          "reply_count": {
+            "type": "number",
+            "description": "Number of replies in the thread under this comment."
+          },
+          "reply_users": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/EntityUserIDField"
+                },
+                {
+                  "$ref": "#/components/schemas/EntityUserField"
+                }
+              ]
+            },
+            "description": "Up to two users who have replied to this comment thread. Same User type as `sender`."
+          },
+          "thread_root_id": {
+            "type": "string",
+            "description": "The `id` of the parent comment. If present, this comment is a threaded reply."
+          },
+          "url": {
+            "type": "string",
+            "description": "URL which directs to the comment."
+          }
+        },
+        "required": [
+          "comment",
+          "id",
+          "sender",
+          "timestamp"
+        ]
+      },
+      "EntityAcknowledgeCommentActionResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WebAPICallResult"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              },
+              "needed": {
+                "type": "string"
+              },
+              "ok": {
+                "anyOf": [
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "provided": {
+                "type": "string"
+              },
+              "response_metadata": {
+                "$ref": "#/components/schemas/ResponseMetadata"
+              },
+              "warning": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "EntityPresentCommentsArguments": {
+        "type": "object",
+        "properties": {
+          "comments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EntityComment"
+            },
+            "description": "Array of comments to present to the user. See the\n[comment schema](https://docs.slack.dev/messaging/work-objects-comments#entity-present-comments-method)\nfor the full list of properties."
+          },
+          "trigger_id": {
+            "type": "string",
+            "description": "A reference to the original user action that initiated the request."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "App supplied cursor used for pagination, will be sent in the next request for comments."
+          },
+          "can_post_comment": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ],
+            "description": "Indicates whether the user has permissions to post comments."
+          },
+          "delete_action_id": {
+            "type": "string",
+            "description": "The block action id that will be sent when a delete request is initiated for a comment."
+          },
+          "user_auth_required": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ],
+            "description": "Set to true (or 1) to indicate that the user must authenticate to see the comments data."
+          },
+          "user_auth_url": {
+            "type": "string",
+            "description": "A custom URL to which users are directed for authentication if required."
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "description": "Error status indicating why the entity could not be presented."
+              },
+              "custom_message": {
+                "type": "string",
+                "description": "If status is 'custom', you can use this field to provide a message to the client."
+              },
+              "message_format": {
+                "type": "string",
+                "description": "String format, eg. 'markdown'."
+              },
+              "custom_title": {
+                "type": "string",
+                "description": "If status is 'custom', you can use this field to provide a title to the client."
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/EntityActionButton"
+                },
+                "description": "Set of action buttons to be shown in case of a specific error."
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "description": "Error response preventing comments data from being returned."
+          },
+          "token": {
+            "type": "string",
+            "description": "Overridable authentication token bearing required scopes."
+          }
+        },
+        "required": [
+          "comments",
+          "trigger_id"
+        ]
+      },
+      "EntityPresentCommentsResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WebAPICallResult"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              },
+              "needed": {
+                "type": "string"
+              },
+              "ok": {
+                "anyOf": [
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "provided": {
+                "type": "string"
+              },
+              "response_metadata": {
+                "$ref": "#/components/schemas/ResponseMetadata"
+              },
+              "warning": {
+                "type": "string"
+              }
+            }
+          }
+        ]
       },
       "EntityPresentDetailsArguments": {
         "type": "object",
@@ -78380,6 +79615,159 @@
           }
         }
       },
+      "OAuthV2UserAccessArguments": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Partial_OAuthCredentials"
+          },
+          {
+            "$ref": "#/components/schemas/Omit_OAuthGrantRefresh_grant_type"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code_verifier": {
+                "type": "string",
+                "description": "The code_verifier param used to generate the code_challenge originally. Used for PKCE."
+              },
+              "grant_type": {
+                "type": "string",
+                "enum": [
+                  "authorization_code",
+                  "refresh_token",
+                  "urn:ietf:params:oauth:grant-type:jwt-bearer"
+                ],
+                "description": "The `grant_type` param as described in the OAuth spec."
+              },
+              "assertion": {
+                "type": "string",
+                "description": "Identity assertion JWT authorization grant."
+              }
+            }
+          }
+        ]
+      },
+      "Partial_OAuthCredentials": {
+        "type": "object",
+        "properties": {
+          "client_id": {
+            "type": "string",
+            "description": "Issued when you created your application."
+          },
+          "client_secret": {
+            "type": "string",
+            "description": "Issued when you created your application."
+          },
+          "code": {
+            "type": "string",
+            "description": "The `code` parameter returned via the OAuth callback."
+          },
+          "redirect_uri": {
+            "type": "string",
+            "description": "While optional, it is _required_ if your app passed it as a parameter to the OpenID/OAuth flow's\nfirst step and must match the originally submitted URI."
+          }
+        }
+      },
+      "Omit_OAuthGrantRefresh_grant_type": {
+        "type": "object",
+        "properties": {
+          "refresh_token": {
+            "type": "string",
+            "description": "The `refresh_token` param as described in the OAuth spec."
+          }
+        }
+      },
+      "OauthV2UserAccessResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WebAPICallResult"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "access_token": {
+                "type": "string"
+              },
+              "app_id": {
+                "type": "string"
+              },
+              "error": {
+                "type": "string"
+              },
+              "expires_in": {
+                "type": "number"
+              },
+              "is_enterprise_install": {
+                "anyOf": [
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "needed": {
+                "type": "string"
+              },
+              "ok": {
+                "anyOf": [
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "provided": {
+                "type": "string"
+              },
+              "refresh_token": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              },
+              "team": {
+                "$ref": "#/components/schemas/Team7"
+              },
+              "token_type": {
+                "type": "string"
+              },
+              "user_id": {
+                "type": "string"
+              },
+              "warning": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "Team7": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "OpenIDConnectTokenArguments": {
         "type": "object",
         "properties": {
@@ -80514,7 +81902,7 @@
           "agent_statuses": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/AgentStatus2"
+              "$ref": "#/components/schemas/AgentStatus3"
             }
           },
           "status": {
@@ -80522,7 +81910,7 @@
           }
         }
       },
-      "AgentStatus2": {
+      "AgentStatus3": {
         "type": "object",
         "properties": {
           "agent_bot_user_id": {
@@ -98606,6 +99994,739 @@
           }
         }
       },
+      "SlackbotSkillSetsCreateArguments": {
+        "type": "object",
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "description": "Human-readable label, 1 to 255 characters. Not unique."
+          },
+          "description": {
+            "type": "string",
+            "description": "What the skill set is for. Max 2,000 characters."
+          },
+          "token": {
+            "type": "string",
+            "description": "Overridable authentication token bearing required scopes."
+          }
+        },
+        "required": [
+          "display_name"
+        ]
+      },
+      "SlackbotSkillSetsCreateResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WebAPICallResult"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              },
+              "needed": {
+                "type": "string"
+              },
+              "ok": {
+                "anyOf": [
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "provided": {
+                "type": "string"
+              },
+              "response_metadata": {
+                "$ref": "#/components/schemas/ResponseMetadata"
+              },
+              "skill_set": {
+                "$ref": "#/components/schemas/SkillSet"
+              },
+              "warning": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "SkillSet": {
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "string"
+          },
+          "creator_id": {
+            "type": "string"
+          },
+          "date_created": {
+            "type": "number"
+          },
+          "date_updated": {
+            "type": "number"
+          },
+          "description": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "is_in_library": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          },
+          "permalink": {
+            "type": "string"
+          },
+          "skill_count": {
+            "type": "number"
+          }
+        }
+      },
+      "SlackbotSkillSetsDeleteArguments": {
+        "type": "object",
+        "properties": {
+          "skill_set_id": {
+            "type": "string",
+            "description": "Skill set to delete."
+          },
+          "token": {
+            "type": "string",
+            "description": "Overridable authentication token bearing required scopes."
+          }
+        },
+        "required": [
+          "skill_set_id"
+        ]
+      },
+      "SlackbotSkillSetsDeleteResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WebAPICallResult"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              },
+              "needed": {
+                "type": "string"
+              },
+              "ok": {
+                "anyOf": [
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "provided": {
+                "type": "string"
+              },
+              "response_metadata": {
+                "$ref": "#/components/schemas/ResponseMetadata"
+              },
+              "warning": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "SlackbotSkillSetsInfoArguments": {
+        "type": "object",
+        "properties": {
+          "skill_set_id": {
+            "type": "string",
+            "description": "Skill set to fetch."
+          },
+          "token": {
+            "type": "string",
+            "description": "Overridable authentication token bearing required scopes."
+          }
+        },
+        "required": [
+          "skill_set_id"
+        ]
+      },
+      "SlackbotSkillSetsInfoResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WebAPICallResult"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Item3"
+                }
+              },
+              "needed": {
+                "type": "string"
+              },
+              "ok": {
+                "anyOf": [
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "provided": {
+                "type": "string"
+              },
+              "response_metadata": {
+                "$ref": "#/components/schemas/ResponseMetadata"
+              },
+              "skill_set": {
+                "$ref": "#/components/schemas/SkillSet"
+              },
+              "warning": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "Item3": {
+        "type": "object",
+        "properties": {
+          "skill": {
+            "$ref": "#/components/schemas/Skill2"
+          },
+          "skill_id": {
+            "type": "string"
+          }
+        }
+      },
+      "Skill2": {
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "creator_id": {
+            "type": "string"
+          },
+          "date_created": {
+            "type": "number"
+          },
+          "date_updated": {
+            "type": "number"
+          },
+          "description": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "example_prompt": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "instructions": {
+            "type": "string"
+          },
+          "is_official": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  false
+                ]
+              },
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            ]
+          },
+          "library_count": {
+            "type": "number"
+          },
+          "mcp_servers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/McpServer"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "permalink": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "usage_count": {
+            "type": "number"
+          },
+          "visibility": {
+            "type": "string"
+          }
+        }
+      },
+      "SlackbotSkillSetsItemsAddArguments": {
+        "type": "object",
+        "properties": {
+          "skill_set_id": {
+            "type": "string",
+            "description": "Skill set to add the skills to."
+          },
+          "skill_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "One to 20 canvas skill IDs. Each distinct ID is processed once, in the order it first appears.\nSuccessful items are not rolled back if other items fail."
+          },
+          "token": {
+            "type": "string",
+            "description": "Overridable authentication token bearing required scopes."
+          }
+        },
+        "required": [
+          "skill_set_id",
+          "skill_ids"
+        ]
+      },
+      "SlackbotSkillSetsItemsAddResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WebAPICallResult"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              },
+              "failed_skills": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/FailedSkill"
+                }
+              },
+              "needed": {
+                "type": "string"
+              },
+              "ok": {
+                "anyOf": [
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "provided": {
+                "type": "string"
+              },
+              "response_metadata": {
+                "$ref": "#/components/schemas/ResponseMetadata"
+              },
+              "warning": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "SlackbotSkillSetsItemsRemoveArguments": {
+        "type": "object",
+        "properties": {
+          "skill_set_id": {
+            "type": "string",
+            "description": "Skill set to remove the skills from."
+          },
+          "skill_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "One to 20 skill IDs. Each distinct ID is processed once. Successful items are not rolled back if\nother items fail."
+          },
+          "token": {
+            "type": "string",
+            "description": "Overridable authentication token bearing required scopes."
+          }
+        },
+        "required": [
+          "skill_set_id",
+          "skill_ids"
+        ]
+      },
+      "SlackbotSkillSetsItemsRemoveResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WebAPICallResult"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              },
+              "failed_skills": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/FailedSkill"
+                }
+              },
+              "needed": {
+                "type": "string"
+              },
+              "ok": {
+                "anyOf": [
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "provided": {
+                "type": "string"
+              },
+              "response_metadata": {
+                "$ref": "#/components/schemas/ResponseMetadata"
+              },
+              "warning": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "SlackbotSkillSetsLibraryAddArguments": {
+        "type": "object",
+        "properties": {
+          "skill_set_id": {
+            "type": "string",
+            "description": "Skill set to add to the caller's library."
+          },
+          "token": {
+            "type": "string",
+            "description": "Overridable authentication token bearing required scopes."
+          }
+        },
+        "required": [
+          "skill_set_id"
+        ]
+      },
+      "SlackbotSkillSetsLibraryAddResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WebAPICallResult"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              },
+              "needed": {
+                "type": "string"
+              },
+              "ok": {
+                "anyOf": [
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "provided": {
+                "type": "string"
+              },
+              "response_metadata": {
+                "$ref": "#/components/schemas/ResponseMetadata"
+              },
+              "warning": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "SlackbotSkillSetsLibraryRemoveArguments": {
+        "type": "object",
+        "properties": {
+          "skill_set_id": {
+            "type": "string",
+            "description": "Skill set to remove from the caller's library."
+          },
+          "token": {
+            "type": "string",
+            "description": "Overridable authentication token bearing required scopes."
+          }
+        },
+        "required": [
+          "skill_set_id"
+        ]
+      },
+      "SlackbotSkillSetsLibraryRemoveResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WebAPICallResult"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              },
+              "needed": {
+                "type": "string"
+              },
+              "ok": {
+                "anyOf": [
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "provided": {
+                "type": "string"
+              },
+              "response_metadata": {
+                "$ref": "#/components/schemas/ResponseMetadata"
+              },
+              "warning": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "SlackbotSkillSetsListArguments": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string",
+            "enum": [
+              "accessible",
+              "editable",
+              "library",
+              "owned"
+            ],
+            "description": "`library`: skill sets in the caller's library. `owned`: skill sets the caller created.\n`editable`: skill sets the caller can edit. `accessible`: skill sets the caller can view. Defaults to `library`."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Paginate through collections of data by setting the `cursor` parameter to a `next_cursor`\nattribute returned by a previous request's `response_metadata`. Must be used with the same `filter`."
+          },
+          "limit": {
+            "type": "number",
+            "description": "The maximum number of skill sets to return, between 1 and 200. Defaults to 100. Fewer may be\nreturned even when more remain."
+          }
+        }
+      },
+      "SlackbotSkillSetsListResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WebAPICallResult"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              },
+              "needed": {
+                "type": "string"
+              },
+              "ok": {
+                "anyOf": [
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "provided": {
+                "type": "string"
+              },
+              "response_metadata": {
+                "$ref": "#/components/schemas/ResponseMetadata4"
+              },
+              "skill_sets": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SkillSet"
+                }
+              },
+              "warning": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "SlackbotSkillSetsUpdateArguments": {
+        "type": "object",
+        "properties": {
+          "skill_set_id": {
+            "type": "string",
+            "description": "Skill set to change."
+          },
+          "display_name": {
+            "type": "string",
+            "description": "Human-readable label, 1 to 255 characters. Not unique."
+          },
+          "description": {
+            "type": "string",
+            "description": "What the skill set is for. Max 2,000 characters. Send an empty string to clear."
+          },
+          "token": {
+            "type": "string",
+            "description": "Overridable authentication token bearing required scopes."
+          }
+        },
+        "required": [
+          "skill_set_id"
+        ]
+      },
+      "SlackbotSkillSetsUpdateResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WebAPICallResult"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              },
+              "needed": {
+                "type": "string"
+              },
+              "ok": {
+                "anyOf": [
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                ]
+              },
+              "provided": {
+                "type": "string"
+              },
+              "response_metadata": {
+                "$ref": "#/components/schemas/ResponseMetadata"
+              },
+              "skill_set": {
+                "$ref": "#/components/schemas/SkillSet"
+              },
+              "warning": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
       "SlackbotSkillsCreateArguments": {
         "type": "object",
         "properties": {
@@ -98734,114 +100855,6 @@
         "properties": {
           "app_id": {
             "type": "string"
-          },
-          "server_id": {
-            "type": "string"
-          },
-          "service_type": {
-            "type": "string"
-          }
-        }
-      },
-      "Skill2": {
-        "type": "object",
-        "properties": {
-          "access": {
-            "type": "string"
-          },
-          "category": {
-            "type": "string"
-          },
-          "creator_id": {
-            "type": "string"
-          },
-          "date_created": {
-            "type": "number"
-          },
-          "date_updated": {
-            "type": "number"
-          },
-          "description": {
-            "type": "string"
-          },
-          "display_name": {
-            "type": "string"
-          },
-          "example_prompt": {
-            "type": "string"
-          },
-          "id": {
-            "type": "string"
-          },
-          "instructions": {
-            "type": "string"
-          },
-          "is_official": {
-            "anyOf": [
-              {
-                "type": "boolean",
-                "enum": [
-                  false
-                ]
-              },
-              {
-                "type": "boolean",
-                "enum": [
-                  true
-                ]
-              }
-            ]
-          },
-          "library_count": {
-            "type": "number"
-          },
-          "mcp_servers": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/McpServer"
-            }
-          },
-          "name": {
-            "type": "string"
-          },
-          "permalink": {
-            "type": "string"
-          },
-          "type": {
-            "type": "string"
-          },
-          "usage_count": {
-            "type": "number"
-          },
-          "visibility": {
-            "type": "string"
-          }
-        }
-      },
-      "McpServer": {
-        "type": "object",
-        "properties": {
-          "app_id": {
-            "type": "string"
-          },
-          "display_name": {
-            "type": "string"
-          },
-          "is_available": {
-            "anyOf": [
-              {
-                "type": "boolean",
-                "enum": [
-                  false
-                ]
-              },
-              {
-                "type": "boolean",
-                "enum": [
-                  true
-                ]
-              }
-            ]
           },
           "server_id": {
             "type": "string"
@@ -99096,9 +101109,9 @@
           "filter": {
             "type": "string",
             "enum": [
-              "catalog",
               "library",
-              "owned"
+              "owned",
+              "catalog"
             ],
             "description": "`library`: skills enabled for the caller, including auto-enabled skills and skills from skill\nsets. `owned`: skills the caller created. `catalog`: the organization's official skills."
           },
@@ -100506,7 +102519,7 @@
                 "type": "string"
               },
               "item": {
-                "$ref": "#/components/schemas/Item3"
+                "$ref": "#/components/schemas/Item4"
               },
               "needed": {
                 "type": "string"
@@ -100540,7 +102553,7 @@
           }
         ]
       },
-      "Item3": {
+      "Item4": {
         "type": "object",
         "properties": {
           "created_by": {
@@ -101635,7 +103648,7 @@
               "items": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/Item4"
+                  "$ref": "#/components/schemas/Item5"
                 }
               },
               "needed": {
@@ -101670,7 +103683,7 @@
           }
         ]
       },
-      "Item4": {
+      "Item5": {
         "type": "object",
         "properties": {
           "created_by": {
@@ -102846,7 +104859,7 @@
                 "type": "string"
               },
               "team": {
-                "$ref": "#/components/schemas/Team7"
+                "$ref": "#/components/schemas/Team8"
               },
               "warning": {
                 "type": "string"
@@ -102855,7 +104868,7 @@
           }
         ]
       },
-      "Team7": {
+      "Team8": {
         "type": "object",
         "properties": {
           "avatar_base_url": {
@@ -105269,8 +107282,14 @@
       "Properties7": {
         "type": "object",
         "properties": {
+          "agent_session": {
+            "$ref": "#/components/schemas/AgentSession4"
+          },
           "canvas": {
             "$ref": "#/components/schemas/Canvas"
+          },
+          "code_channel": {
+            "$ref": "#/components/schemas/CodeChannel2"
           },
           "has_slack_connect_invite_created": {
             "anyOf": [
@@ -105325,6 +107344,9 @@
           },
           "posting_restricted_to": {
             "$ref": "#/components/schemas/PostingRestrictedTo"
+          },
+          "record_channel": {
+            "$ref": "#/components/schemas/RecordChannel2"
           },
           "tabs": {
             "type": "array",
@@ -105623,7 +107645,7 @@
                 "type": "string"
               },
               "team": {
-                "$ref": "#/components/schemas/Team8"
+                "$ref": "#/components/schemas/Team7"
               },
               "user": {
                 "$ref": "#/components/schemas/User9"
@@ -105634,17 +107656,6 @@
             }
           }
         ]
-      },
-      "Team8": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
-        }
       },
       "User9": {
         "type": "object",
@@ -107358,6 +109369,9 @@
               "error": {
                 "type": "string"
               },
+              "external_photo": {
+                "$ref": "#/components/schemas/ExternalPhoto"
+              },
               "needed": {
                 "type": "string"
               },
@@ -107389,6 +109403,9 @@
             }
           }
         ]
+      },
+      "ExternalPhoto": {
+        "type": "object"
       },
       "Profile8": {
         "type": "object",
@@ -109244,7 +111261,7 @@
               "items": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/Item5"
+                  "$ref": "#/components/schemas/Item6"
                 }
               },
               "needed": {
@@ -109276,7 +111293,7 @@
           }
         ]
       },
-      "Item5": {
+      "Item6": {
         "type": "object",
         "properties": {
           "channel": {
