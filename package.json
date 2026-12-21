@@ -23,9 +23,9 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@slack/bolt": "^5.2.0",
-    "@slack/types": "^3.4.0",
-    "@slack/web-api": "^8.8.0",
+    "@slack/bolt": "^5.2.1",
+    "@slack/types": "^3.6.0",
+    "@slack/web-api": "^8.10.0",
     "ts-morph": "27.0.2",
     "typescript": "^5.0.0"
   },
